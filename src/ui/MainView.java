@@ -511,16 +511,24 @@ public class MainView {
     }
 
     private FileChooser newFileChooser(String title) {
-        FileChooser fc = new FileChooser();
-        fc.setTitle(title);
-        fc.getExtensionFilters().addAll(
-            new FileChooser.ExtensionFilter("Codes sources",
-                "*.java", "*.py", "*.c", "*.h", "*.cpp", "*.hpp", "*.js", "*.dart", "*.cs"),
-            new FileChooser.ExtensionFilter("Tous les fichiers", "*.*"));
-        File initial = new File("data");
-        if (initial.isDirectory()) fc.setInitialDirectory(initial);
-        return fc;
-    }
+    FileChooser fc = new FileChooser();
+    fc.setTitle(title);
+
+    FileChooser.ExtensionFilter all = new FileChooser.ExtensionFilter(
+            "Tous les fichiers", "*.*");
+    FileChooser.ExtensionFilter code = new FileChooser.ExtensionFilter(
+            "Codes sources",
+            "*.java", "*.py", "*.c", "*.h", "*.cpp", "*.cc", "*.cxx", "*.hpp",
+            "*.js", "*.mjs", "*.dart", "*.pas", "*.pp", "*.dpr", "*.txt", "*.cs");
+
+    // "Tous les fichiers" en premier : c'est le filtre sélectionné par défaut
+    fc.getExtensionFilters().addAll(all, code);
+    fc.setSelectedExtensionFilter(all);
+
+    File initial = new File("data");
+    if (initial.isDirectory()) fc.setInitialDirectory(initial);
+    return fc;
+}
 
     private Window owner() { return menuBar.getScene().getWindow(); }
 

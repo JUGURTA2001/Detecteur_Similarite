@@ -1,7 +1,8 @@
 package model;
 
-
 import java.nio.file.Path;
+
+import algo.niveau1.Niveau1;
 
 public class SourceFile {
     private final String name;
@@ -17,14 +18,17 @@ public class SourceFile {
     }
 
     private static String detectLanguage(String fileName) {
-        String n = fileName.toLowerCase();
-        if (n.endsWith(".java")) return "Java";
-        if (n.endsWith(".py")) return "Python";
-        if (n.endsWith(".c") || n.endsWith(".h")) return "C";
-        if (n.endsWith(".cpp") || n.endsWith(".hpp")) return "C++";
-        if (n.endsWith(".js")) return "JavaScript";
-        if (n.endsWith(".cs")) return "C#";
-        return "Inconnu";
+        switch (Niveau1.detectLanguage(fileName)) {
+            case JAVA:   return "Java";
+            case PYTHON: return "Python";
+            case C:      return "C";
+            case CPP:    return "C++";
+            case JS:     return "JavaScript";
+            case DART:   return "Dart";
+            case PASCAL: return "Pascal";
+            case TEXT:   return "Texte";
+            default:     return "Inconnu";
+        }
     }
 
     public String getName()     { return name; }

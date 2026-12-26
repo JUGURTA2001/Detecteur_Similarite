@@ -9,7 +9,7 @@ import algo.SimilarityAlgorithm;
 
 public class Niveau1 {
 
-    public enum Language { JAVA, C, CPP, PYTHON, JS, DART, UNKNOWN }
+    public enum Language { JAVA, C, CPP, PYTHON, JS, DART, UNKNOWN, PASCAL, TEXT }
 
     /** Un token avec sa position (utile pour le niveau 2). */
     public static final class Token {

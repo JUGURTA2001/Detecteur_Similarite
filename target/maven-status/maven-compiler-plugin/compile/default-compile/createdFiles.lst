@@ -1,6 +1,7 @@
 io\FileLoader.class
 algo\niveau1\Niveau1$Language.class
 ui\MainView$Row.class
+model\SourceFile$1.class
 algo\niveau2\Keywords$1.class
 algo\niveau3\Niveau3$Item.class
 model\SourceFile.class
@@ -10,6 +11,7 @@ ui\MainView$KeywordRow.class
 algo\niveau1\Niveau1$Token.class
 algo\Level.class
 algo\SimilarityAlgorithm$1.class
+application\Launcher.class
 algo\niveau2\Keywords.class
 util\Constants.class
 algo\SimilarityAlgorithm.class
